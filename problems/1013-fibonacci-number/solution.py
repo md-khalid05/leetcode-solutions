@@ -1,24 +1,15 @@
-class Solution:
-    def fibHelper(self,n,fibSeries):
-        if n == 0 or n == 1:
+class Solution(object):
+    def fib(self, n):
+        dp = [0]*(n+1)
+
+        if n<=1:
             return n
-        
-        if fibSeries[n] != -1:
-            return fibSeries[n]
-        
-        x = self.fibHelper(n-1,fibSeries)
-        y = self.fibHelper(n-2,fibSeries)
 
-        fibSeries[n] = x + y
+        dp[0] = 0
+        dp[1] = 1 
 
-        return fibSeries[n]
+        for i in range(2,n+1):
+            dp[i] = dp[i-1]+dp[i-2]
 
-
-    def fib(self, n: int) -> int:
-        fibSeries = [-1] * (n+1)
-
-        return self.fibHelper(n,fibSeries)
-
-        
-
+        return dp[n] 
         
