@@ -1,6 +1,9 @@
-class Solution:
-    def isHappy(self, n: int) -> bool:
-        
+class Solution(object):
+    def isHappy(self, n):
+        """
+        :type n: int
+        :rtype: bool
+        """
         freq = {}
         
         while n != 1:
@@ -16,8 +19,4 @@ class Solution:
             freq[Sum] = 1
             n = Sum   
         return True
-
         
-        
-
-
