@@ -1,4 +1,5 @@
-# Write your MySQL query statement below
+-- Write your PostgreSQL query statement below
+
 WITH CTE_temp_Users AS 
     (SELECT
     user_id,
@@ -9,6 +10,4 @@ SELECT user_id,
 name
 FROM CTE_temp_Users
 ORDER BY user_id ;
-
-
 
