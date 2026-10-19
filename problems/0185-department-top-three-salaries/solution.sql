@@ -1,4 +1,4 @@
--- Write your PostgreSQL query statement below
+/* Write your T-SQL query statement below */
 
 WITH CTE_t_3_salary AS
 (
