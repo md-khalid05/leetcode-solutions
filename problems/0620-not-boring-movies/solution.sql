@@ -1,5 +1,5 @@
 -- Write your PostgreSQL query statement below
-SELECT *
+SELECT id,movie,description,rating
 FROM Cinema 
-WHERE id % 2 <> 0 and description <> 'boring'
+WHERE (id % 2)!= 0 and description != 'boring'
 ORDER BY rating DESC;
