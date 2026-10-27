@@ -1,7 +1,6 @@
 -- Write your PostgreSQL query statement below
-SELECT MAX(SALARY) AS SecondHighestSalary
+SELECT MAX(salary) AS SecondHighestSalary
 FROM Employee
-WHERE Salary < (SELECT MAX(Salary) FROM Employee);
-
-
+WHERE salary < (SELECT MAX(salary)
+FROM Employee)
 
