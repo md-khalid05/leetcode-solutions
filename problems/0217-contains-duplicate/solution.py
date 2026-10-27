@@ -1,9 +1,19 @@
-class Solution:
-    def containsDuplicate(self, nums: list[int]) -> bool:
-        nums.sort()
+class Solution(object):
+    def containsDuplicate(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: bool
+        """
+
+        freq = {}
+
         n = len(nums)
-        for i in range(1,n):
-            if nums[i] == nums[i - 1]:
+
+        for i in range(n):
+            freq[nums[i]] = freq.get(nums[i], 0) + 1
+        
+        for j in freq:
+            if freq[j] >= 2:
                 return True
         return False
         
