@@ -1,14 +1,10 @@
 class Solution:
     def searchInsert(self, nums: list[int], target: int) -> int:
 
-        for i in range(len(nums)):
-            if nums[i] == target:
-                return i
-            else:
-                if nums[i] < target:
-                    continue
-                else:
-                    return i
+        n = len(nums)
 
-        return len(nums)
+        for i in range(n):
+            if nums[i] >= target:
+                return i 
+        return n
         
