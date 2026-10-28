@@ -1,5 +1,6 @@
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+
         freq = {}
         n = len(nums)
         for i in range(n):
@@ -20,8 +21,3 @@ class Solution:
                     return answer
 
         return answer
-
-
-
-
-        
