@@ -1,15 +1,34 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        #naive method
+        # res = []
+        # for i in range(len(nums)):
+        #     for j in range(i + 1, len(nums)):
+        #         if nums[i] + nums[j] == target:
+        #             res.append(i)
+        #             res.append(j)
+        # return res
+
+        #using hashmap/ dictionary
+
         n = len(nums)
-        seen = {}
+        freq = {}
+     
+        for j in range(n):
+            search = target - nums[j]
 
-        for i in range(n):
-            search = target - nums[i]
-
-            if search in seen:
-                return[seen[search],i]
+            if search in freq:
+                return [freq[search],j]
             
-            seen[nums[i]] = i
-        
-        
-        
+            freq[nums[j]] = j
+
+
+
+
+
+       
+              
+    
+
+
+
