@@ -1,21 +1,15 @@
 class Solution:
-    def plusOne(self, digits: List[int]) -> List[int]:
+    def plusOne(self, digits: list[int]) -> list[int]:
         n = len(digits)
-        nums = 0
-        l = []
-        for i in range(n):
-            nums = nums * 10 + digits[i]
-        
-        nums = nums + 1
-        
-        while (nums != 0):
-            rem = nums % 10
-            l.append(rem)
-            nums = nums // 10
-        l.reverse()
-        return l 
-        
-       
+        j = n - 1
 
+        while j >= 0:
+            if digits[j] < 9:
+                digits[j] += 1
+                return digits
+            else:
+                digits[j] = 0
+                j -= 1
+        return [1] + digits
 
         
