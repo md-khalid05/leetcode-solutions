@@ -1,25 +1,27 @@
 class Solution:
     def countAndSay(self, n: int) -> str:
-        result = "1"
+
+        curr = "1"
 
         for _ in range(n - 1):
 
-            current = ""
+            result = []
             i = 0
 
-            while i < len(result):
+            while i < len(curr):
 
-                count = 1
+                j = i
 
-                while i + 1 < len(result) and result[i] == result[i + 1]:
-                    count += 1
-                    i += 1
+                while j < len(curr) and curr[j] == curr[i]:
+                    j += 1
 
-                current += str(count) + result[i]
+                count = j - i
 
-                i += 1
+                result.append(str(count))
+                result.append(curr[i])
 
-            result = current
+                i = j
 
-        return result
-        
+            curr = "".join(result)
+
+        return curr
