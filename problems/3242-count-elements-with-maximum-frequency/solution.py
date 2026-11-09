@@ -1,19 +1,16 @@
 class Solution:
     def maxFrequencyElements(self, nums: List[int]) -> int:
-
         freq = {}
+        total = 0
+        for i in range(len(nums)):
+            freq[nums[i]] = freq.get(nums[i], 0 ) + 1
+            total = max(freq[nums[i]],total)
 
-        for i in range (len(nums)):
-            if nums[i] not in freq:
-                freq[nums[i]] = freq.get(nums[i], 0) + 1
-            else:
-                freq[nums[i]] += 1
-        large = 0
+        res = 0
         for j in freq:
-            if freq[j] > large:
-                large = freq[j]
-        ans = 0
-        for j in freq:
-            if freq[j] == large:
-                ans += freq[j]
-        return ans        
+            if freq[j] == total:
+                res += total
+        
+        return res
+
+        
