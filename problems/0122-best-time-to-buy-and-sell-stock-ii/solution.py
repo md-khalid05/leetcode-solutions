@@ -1,8 +1,17 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        max_prof = 0
-        for i in range(1, len(prices)):
-            if prices[i] > prices[i - 1]:
-                max_prof += prices[i] - prices[i - 1]
-        return max_prof
+    def maxProfit(self, prices: list[int]) -> int:
+
+        buy = prices[0]
+        profit = 0
+        total = 0
+        for i in range(1,len(prices)):
+            if prices[i] < buy:
+                buy = prices[i]
+            else:
+                profit = prices[i] - buy
+                total += profit
+                buy = prices[i]
+
+
+        return total
         
