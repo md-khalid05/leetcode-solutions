@@ -1,14 +1,13 @@
 class Solution:
     def maxProfit(self, prices: list[int]) -> int:
 
-        leftmax = prices[0]
-        ultimax = 0
-        for i in range(len(prices)):
-            if prices[i] < leftmax:
-                leftmax = prices[i]
+        buy = prices[0]
+        maxProfit = 0
+        for i in range(1,len(prices)):
+            if prices[i] < buy:
+                buy = prices[i]
             else:
-                diff = prices[i] - leftmax
-                ultimax = max(ultimax,diff)
-        return ultimax
-
+                profit = prices[i] - buy
+                maxProfit = max(maxProfit,profit)
+        return maxProfit
         
