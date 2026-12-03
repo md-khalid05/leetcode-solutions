@@ -1,9 +1,12 @@
-class Solution:
-    def missingNumber(self, nums: list[int]) -> int:
+class Solution(object):
+    def missingNumber(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+        lst = set(nums)
         n = len(nums)
-        total = (n*(n+1)) // 2
-        Sum = sum(nums)
-
-        missing_no = total - Sum
-        return missing_no
+        for i in range(n + 1):
+            if i not in lst:
+                return i
         
