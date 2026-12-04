@@ -1,21 +1,19 @@
 class Solution:
     def findPeakElement(self, nums: list[int]) -> int:
         n = len(nums)
+        low = 0
+        high = n - 1
 
-        if n < 2:
-            return 0
-        
-        if n == 2:
-            if nums[0] < nums[1]:
-                return 1
+        while low <= high:
+            mid = low + (high - low) // 2
+            left = nums[mid - 1] if mid > 0 else float('-inf')
+            right = nums[mid + 1] if mid < n - 1 else float('-inf')
+
+            if nums[mid] > left and nums[mid] > right:
+                return mid
+            elif nums[mid] > left and nums[mid] < right:
+                low = mid + 1
             else:
-                return 0
+                high = mid - 1
 
-        for i in range(1,n - 1):
-            if nums[i - 1] < nums[i] and nums[i] > nums[i + 1]:
-                return i
-            if i == n - 2:
-                if nums[i] < nums[i + 1]:
-                    return i+1
-        return 0
         
