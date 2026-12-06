@@ -3,11 +3,13 @@ class Solution:
         """
         Do not return anything, modify nums1 in-place instead.
         """
-
-        j = 0    
-        for i in range(m, len(nums1)):
+        length = m + n
+        j = 0
+        for i in range(m, length):
             nums1[i] = nums2[j]
             j += 1
         
         nums1.sort()
         
+
+
