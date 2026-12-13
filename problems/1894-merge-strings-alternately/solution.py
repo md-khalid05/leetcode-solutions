@@ -1,21 +1,19 @@
 class Solution:
-    def mergeAlternately(self, word1: str, word2: str) -> str:
-        ch1 = list(word1)
-        ch2 = list(word2)
-
-        m = len(ch1)
-        n = len(ch2)
-
-        counter = 0
-        merge = []
-        while counter < m and counter < n:
-            merge.append(ch1[counter])
-            merge.append(ch2[counter])
-            counter += 1
+    def mergeAlternately(self, s1: str, s2: str) -> str:
+        n = len(s1)
+        m = len(s2)
         
-        merge.extend(ch1[counter:])
-        merge.extend(ch2[counter:])
+        i = 0
+        j = 0
+        res = ""
+        while i < n and j < m:
+            res += s1[i]
+            res += s2[j]
+            i += 1
+            j += 1
         
-        return "".join(merge)
-
+        res += s1[i:]
+        res += s2[j:]
+            
+        return res
         
