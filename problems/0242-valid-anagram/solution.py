@@ -1,24 +1,15 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        m = len(s)
-        n = len(t)
 
-        if m != n:
-            return False 
-        freq = {}
-
-        for i in s:
-            freq[i] = freq.get(i, 0) + 1
+        if len(s) != len(t):
+            return False
         
-        for j in t:
-            if j not in freq:
-                return False
-            
-            freq[j] -= 1
+        s = sorted(s)
+        t = sorted(t)
 
-            if freq[j] < 0:
+        for i in range(len(s)):
+            if s[i] != t[i]:
                 return False
         
         return True
-
         
