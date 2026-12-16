@@ -1,22 +1,13 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-
+        pairs = {')':'(','}':'{',']':'['}
         stack = []
-        mapping = {
-            ')': '(',
-            '}': '{',
-            ']': '['
-        }
-
-        for ch in s:
-
-            if ch in mapping:
-                if not stack or stack[-1] != mapping[ch]:
+        for i in s:
+            if i in pairs:
+                if not stack or stack[-1] != pairs[i]:
                     return False
-
                 stack.pop()
-
             else:
-                stack.append(ch)
-
+                stack.append(i)
         return len(stack) == 0
+        
