@@ -1,0 +1,25 @@
+name: LeetCode Synchronizer
+
+on:
+  workflow_dispatch: # Allows manual trigger anytime
+  schedule:
+    - cron: '0 0 * * 0' # Runs automatically once a week
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync LeetCode submissions
+        uses: dos-m0nk3y/LeetCode-Synchronizer@v1.1.0
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+          LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+          DESTINATION_FOLDER: 'problems'
+          VERBOSE: true
